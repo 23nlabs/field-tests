@@ -2,7 +2,7 @@
 
 A daily scheduled build takes the first row marked `todo`, builds that Field Test on its own branch, and marks the row `built`. Sandeep reviews each one and runs it on real data in Colab or Kaggle. Nothing is posted automatically.
 
-Status values: `todo` → `built` (notebook on a branch, tested on synthetic inputs) → `run` (executed on real data, results in `main`) → `posted`.
+Status values: `todo` → `built` (notebook on a branch, tested on synthetic inputs) → `run` (executed on real data, results in `main`) → `posted` → `graduated` (promoted to a formal paper on 23nlabs.com/research — see [GRADUATION.md](GRADUATION.md)).
 
 Every topic is framed around a sector problem. None names a company as a target.
 

@@ -66,7 +66,14 @@ Steps:
 7. **Journal kit** — `publish/meta.json` (title, authors, date, keywords, arXiv primary+cross categories, Zenodo upload config, licence, AI disclosure) and `publish/references.bib` with **real** references. **Never invent authors or citations.** Build the arXiv/Zenodo kits per the house convention.
 8. **Independent review** → write `review.md`, address it in `revision.md`. No paper publishes unreviewed.
 9. **Publish to the site** — add `includes/research-packages/<slug>.php` in the website repo and flip `config/research-papers.json` → `{ "visible": true, "email_required": false }`; PR → owner merge → the `deploy.php` webhook pulls (works cleanly now that origin SSL is fixed).
-10. **Cross-link** — the paper links back to the Field Test (code/demo/video); the Field Test card can note "graduated to a paper." The Field Tests track and the Publications track then reinforce each other.
+10. **Flip the graduation flag** — in the website repo's `config/field-tests.json`, add `"paper": "<paper-slug>"` to this test's entry. The Field Tests card then automatically shows a **"Graduated to a paper → Read the paper"** cross-link to `/research/<paper-slug>`, and the paper links back to the Field Test (code/demo/video). The two tracks then reinforce each other. Advance the test's `BACKLOG.md` status to `graduated`.
+
+**The flip in one place.** Graduation is config, not code — two one-line switches, both merged like any publish:
+
+| Switch | File (website repo) | Effect |
+|---|---|---|
+| Publish the paper | `config/research-papers.json` → slug `{ "visible": true, "email_required": false }` | the paper appears on `/research` |
+| Mark the test graduated | `config/field-tests.json` → add `"paper": "<paper-slug>"` | the Field Tests card cross-links to the paper |
 
 ## Conventions (non-negotiable)
 
